@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "ignorePatterns": ["kanban/"],
+  "sortImports": {
+    "newlinesBetween": true,
+    "partitionByComment": true,
+    "customGroups": [
+      {
+        "groupName": "alias-src",
+        "elementNamePattern": ["@/**"]
+      },
+      {
+        "groupName": "alias-worker",
+        "elementNamePattern": ["@worker/**"]
+      }
+    ],
+    "groups": [
+      "builtin",
+      "external",
+      "alias-src",
+      "alias-worker",
+      "parent",
+      "sibling",
+      "index",
+      "unknown"
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["*.jsonc", "**/*.jsonc"],
+      "options": {
+        "trailingComma": "none"
+      }
+    }
+  ]
+}

@@ -6,6 +6,15 @@ export default defineConfig({
   worker: {
     name: "luciferous-pr-notifier-worker",
     compatibilityDate: "2026-12-08",
+    workersDev: false,
+    previewUrls: false,
+    observability: {
+      enabled: true,
+      logs: {
+        enabled: true,
+        invocationLogs: false,
+      },
+    },
     entrypoint,
     env: {
       WORLD: bindings.text("World"),

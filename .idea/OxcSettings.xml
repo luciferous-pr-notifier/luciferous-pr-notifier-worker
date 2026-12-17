@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="OxcSettings">
+    <flags>
+      <entry key="disable_nested_config" value="true" />
+    </flags>
+    <option name="typeAware" value="true" />
+  </component>
+</project>

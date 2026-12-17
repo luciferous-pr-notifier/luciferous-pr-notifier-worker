@@ -1,7 +1,8 @@
-import { env } from "cloudflare:workers";
+import { handleFetch } from "@/handlers/fetch";
+import { initialize } from "@/utils/logger";
+
+await initialize();
 
 export default {
-  fetch(): Response {
-    return new Response(`Hello ${env.WORLD}!`);
-  },
+  fetch: handleFetch,
 } satisfies ExportedHandler;

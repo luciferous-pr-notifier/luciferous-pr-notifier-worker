@@ -18,6 +18,8 @@ export default defineConfig({
     entrypoint,
     env: {
       WORLD: bindings.text("World"),
+      GITHUB_APP_PRIVATE_KEY: bindings.secret(),
+      GITHUB_APP_CLIENT_ID: bindings.secret(),
     },
   },
 });

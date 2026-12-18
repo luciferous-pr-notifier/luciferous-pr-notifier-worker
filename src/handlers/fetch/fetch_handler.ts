@@ -1,12 +1,13 @@
 import { getLogger } from "@logtape/logtape";
 import { Hono } from "hono";
 
-import { routeHealth } from "./route";
+import { routeHealth, routeWebhook } from "./route";
 
 const logger = getLogger(["app", "api", "error"]);
 const app = new Hono();
 
 app.route("/health", routeHealth);
+app.route("/", routeWebhook);
 
 app.notFound((c) => c.json({ message: "Not Found" }, 404));
 

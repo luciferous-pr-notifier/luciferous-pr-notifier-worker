@@ -3,4 +3,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [cloudflareTest({ config: true })],
+  resolve: {
+    tsconfigPaths: true,
+  },
 });

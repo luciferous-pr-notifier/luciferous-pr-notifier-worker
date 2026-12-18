@@ -1,13 +1,11 @@
+import type { EmitterWebhookEvent } from "@octokit/webhooks";
 import { env } from "cloudflare:workers";
 
 import { loggingAsyncFunctionWrapper } from "@/utils/logger";
 
 import { createAppOctokit, createInstallationOctokit } from "./client.ts";
 
-type Installation = {
-  id: number;
-  account: { id: number; login: string; type: string } | null;
-};
+type Installation = EmitterWebhookEvent<"installation.created">["payload"]["installation"];
 
 export const isOwnedInstallation = loggingAsyncFunctionWrapper(
   async (installation: Installation): Promise<boolean> => {
@@ -19,6 +17,9 @@ export const isOwnedInstallation = loggingAsyncFunctionWrapper(
     const account = installation.account;
     if (!account) {
       throw new Error("Installation account unavailable");
+    }
+    if (!("type" in account)) {
+      throw new Error("Unsupported installation account type");
     }
 
     switch (account.type) {

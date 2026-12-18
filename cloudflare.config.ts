@@ -1,5 +1,6 @@
 import { bindings, defineConfig } from "cf/config";
 
+import { processorPullsCheck } from "./src/handlers/scheduled/crons/pulls-check.ts";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -22,7 +23,9 @@ export default defineConfig({
       GITHUB_APP_CLIENT_ID: bindings.secret(),
       GITHUB_APP_WEBHOOK_SECRET: bindings.secret(),
       GITHUB_USER_ID: bindings.secret(),
+      CHECK_QUEUE: bindings.queue({ name: "luciferous-pr-notifier-check-queue" }),
     },
+    triggers: [{ type: "scheduled", schedule: processorPullsCheck.cron }],
     tailConsumers: [{ worker: "error-notification-tail-worker" }],
   },
 });

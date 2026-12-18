@@ -23,5 +23,6 @@ export default defineConfig({
       GITHUB_APP_WEBHOOK_SECRET: bindings.secret(),
       GITHUB_USER_ID: bindings.secret(),
     },
+    tailConsumers: [{ worker: "error-notification-tail-worker" }],
   },
 });

@@ -20,6 +20,8 @@ export default defineConfig({
       WORLD: bindings.text("World"),
       GITHUB_APP_PRIVATE_KEY: bindings.secret(),
       GITHUB_APP_CLIENT_ID: bindings.secret(),
+      GITHUB_APP_WEBHOOK_SECRET: bindings.secret(),
+      GITHUB_USER_ID: bindings.secret(),
     },
   },
 });

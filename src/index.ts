@@ -1,7 +1,7 @@
 import { handleFetch } from "@/handlers/fetch";
-import { initialize } from "@/utils/logger";
+import { initializeLog } from "@/utils/logger";
 
-await initialize();
+await initializeLog();
 
 export default {
   fetch: handleFetch,

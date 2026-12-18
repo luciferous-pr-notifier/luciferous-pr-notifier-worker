@@ -1,4 +1,4 @@
-export { initialize } from "./initialize.ts";
+export { initializeLog } from "./initialize.ts";
 export {
   loggingSyncFunctionWrapper,
   loggingAsyncFunctionWrapper,

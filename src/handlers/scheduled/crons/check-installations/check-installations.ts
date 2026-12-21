@@ -1,13 +1,9 @@
-import { env } from "cloudflare:workers";
-
-import type { TypeCronProcessor } from "@/handlers/scheduled/types.ts";
 import { createAppOctokit } from "@/utils/github";
 import { loggingAsyncFunctionWrapper } from "@/utils/logger";
 import type { TargetInstallation } from "@/utils/models";
+import { batchWriteToCheckQueue } from "@/utils/queues/check-queue";
 
-const CRON = "0 17 * * *";
-
-export const processPullsCheck = loggingAsyncFunctionWrapper(
+export const processCheckingInstallations = loggingAsyncFunctionWrapper(
   async (): Promise<void> => {
     const allInstallationIds = await listInstallations();
     const messages: MessageSendRequest<TargetInstallation>[] = allInstallationIds.map(
@@ -16,9 +12,9 @@ export const processPullsCheck = loggingAsyncFunctionWrapper(
         contentType: "json",
       }),
     );
-    await env.CHECK_QUEUE.sendBatch(messages);
+    await batchWriteToCheckQueue(messages);
   },
-  { name: "processPullsCheck" },
+  { name: "processCheckingInstallations" },
 );
 
 const listInstallations = loggingAsyncFunctionWrapper(
@@ -37,8 +33,3 @@ const listInstallations = loggingAsyncFunctionWrapper(
     name: "listInstallations",
   },
 );
-
-export const processorPullsCheck: TypeCronProcessor = {
-  cron: CRON,
-  processor: processPullsCheck,
-};

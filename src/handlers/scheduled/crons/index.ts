@@ -1,7 +1,7 @@
 import type { TypeMappingCronProcessor } from "@/handlers/scheduled/types.ts";
 
-import { processorPullsCheck } from "./pulls-check.ts";
+import { processorCheckingInstallations } from "./check-installations";
 
 export const mappingCronProcessor: TypeMappingCronProcessor = {
-  [processorPullsCheck.cron]: processorPullsCheck.processor,
+  [processorCheckingInstallations.cron]: processorCheckingInstallations.processor,
 };

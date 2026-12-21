@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "jsPlugins": ["@luciferous/oxlint-plugin-directory-index"],
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "promise", "import"],
+  "ignorePatterns": ["kanban/"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn",

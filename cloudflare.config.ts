@@ -1,5 +1,6 @@
 import { bindings, defineConfig } from "cf/config";
 
+import { QUEUE as queueInstallationScan } from "./src/handlers/queue/queues/installation-scan/queue.ts";
 import { CRON as cronCheckingInstallations } from "./src/handlers/scheduled/crons/check-installations/schedule.ts";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
@@ -23,9 +24,18 @@ export default defineConfig({
       GITHUB_APP_CLIENT_ID: bindings.secret(),
       GITHUB_APP_WEBHOOK_SECRET: bindings.secret(),
       GITHUB_USER_ID: bindings.secret(),
-      CHECK_QUEUE: bindings.queue({ name: "luciferous-pr-notifier-check-queue" }),
+      CHECK_QUEUE: bindings.queue({ name: queueInstallationScan }),
     },
-    triggers: [{ type: "scheduled", schedule: cronCheckingInstallations }],
+    triggers: [
+      { type: "scheduled", schedule: cronCheckingInstallations },
+      {
+        type: "queue",
+        name: queueInstallationScan,
+        maxBatchSize: 1,
+        maxConcurrency: 5,
+        maxRetries: 3,
+      },
+    ],
     tailConsumers: [{ worker: "error-notification-tail-worker" }],
   },
 });
